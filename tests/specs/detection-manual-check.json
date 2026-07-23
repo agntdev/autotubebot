@@ -1,19 +1,13 @@
 [
   {
-    "name": "Check New Media",
+    "name": "Check New Media shows no source configured",
     "steps": [
       {
+        "send": { "callback": "detection:manual_check" },
         "expect": [
-          {
-            "method": "sendMessage",
-            "payload": {
-              "text": "Force immediate media scan of configured source"
-            }
-          }
-        ],
-        "send": {
-          "callback": "detection:manual_check"
-        }
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText", "payload": { "text": "No source configured yet. Set one up first:" } }
+        ]
       }
     ]
   }

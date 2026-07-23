@@ -1,19 +1,51 @@
 [
   {
-    "name": "Edit Upload Settings",
+    "name": "Edit Upload Settings shows the settings panel",
     "steps": [
       {
+        "send": { "callback": "settings:edit" },
         "expect": [
-          {
-            "method": "sendMessage",
-            "payload": {
-              "text": "Configure auto-upload mode, source folder/URL, and title templates"
-            }
-          }
-        ],
-        "send": {
-          "callback": "settings:edit"
-        }
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText", "payload": { "text": "Upload settings:\n\nAuto-upload: Off\nSource: Not configured\nTitle template: Auto-generated video" } }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Toggle auto-upload switches from Off to On",
+    "steps": [
+      {
+        "send": { "callback": "settings:edit" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText" }
+        ]
+      },
+      {
+        "send": { "callback": "settings:toggle_auto" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText", "payload": { "text": "Auto-upload enabled." } }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Set source URL flow",
+    "steps": [
+      {
+        "send": { "callback": "settings:edit" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText" }
+        ]
+      },
+      {
+        "send": { "callback": "settings:source_url" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText", "payload": { "text": "Send me the folder URL or path to monitor for new media." } }
+        ]
       }
     ]
   }

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Error retry with nonexistent upload shows not found",
+    "steps": [
+      {
+        "send": { "callback": "err:retry:nonexistent" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText", "payload": { "text": "Upload not found. Run a new scan." } }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Error dismiss clears the error",
+    "steps": [
+      {
+        "send": { "callback": "err:dismiss" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText", "payload": { "text": "Error dismissed." } }
+        ]
+      }
+    ]
+  }
+]
