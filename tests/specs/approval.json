@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Approve with no draft shows not-found message",
+    "steps": [
+      {
+        "send": { "callback": "appr:approve:nonexistent" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText", "payload": { "text": "Draft not found. It may have been cleared. Run a new scan." } }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Edit draft with no draft shows not-found message",
+    "steps": [
+      {
+        "send": { "callback": "appr:edit:nonexistent" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText", "payload": { "text": "Send the new title for this video." } }
+        ]
+      }
+    ]
+  }
+]

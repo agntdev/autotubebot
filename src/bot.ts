@@ -6,7 +6,12 @@ import type { StorageAdapter } from "grammy";
 // bot grows. Durable domain data must NOT live here — use the toolkit's
 // persistent storage (see AGENTS.md).
 export interface Session {
-  // example: step?: "awaiting_amount";
+  step?: "idle" | "awaiting_source_url" | "awaiting_title_template";
+  sourceUrl?: string;
+  autoUpload?: boolean;
+  titleTemplate?: string;
+  pendingPackageId?: string;
+  pendingDraftId?: string;
 }
 
 export type Ctx = BotContext<Session>;

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Uploads list shows empty state when no uploads",
+    "steps": [
+      {
+        "send": { "callback": "uploads:list" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText", "payload": { "text": "No uploads yet. Check for new media to get started." } }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Upload status with nonexistent upload shows not found",
+    "steps": [
+      {
+        "send": { "callback": "upl:status:nonexistent" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText", "payload": { "text": "Upload not found." } }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Upload retry with nonexistent upload shows not found",
+    "steps": [
+      {
+        "send": { "callback": "upl:retry:nonexistent" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          { "method": "editMessageText", "payload": { "text": "Upload not found. Run a new scan." } }
+        ]
+      }
+    ]
+  }
+]
