@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Check New Media",
+    "steps": [
+      {
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Force immediate media scan of configured source"
+            }
+          }
+        ],
+        "send": {
+          "callback": "detection:manual_check"
+        }
+      }
+    ]
+  }
+]
